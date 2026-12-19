@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KarmatePro · پنل مدیریت</title>
+<style>
+:root{--bg:#f4f4fb;--sf:#fff;--sf2:#f8f8fe;--ink:#2f3256;--mut:#6b7099;--bd:#e2e2f5;--pri:#6a3df0;--pri2:#2160ff;--ok:#18a058;--bad:#d64545;--warn:#b7791f;--sh:0 6px 24px rgba(70,60,160,.10)}
+[data-t=dark]{--bg:#12121f;--sf:#1b1b2f;--sf2:#222238;--ink:#e8e8fa;--mut:#9a9cc4;--bd:#2f2f4d;--sh:0 6px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 10%,#a24bf733,transparent 50%),radial-gradient(circle at 90% 90%,#2160ff33,transparent 50%)}
+.lbox{background:var(--sf);border-radius:28px;padding:32px 26px;width:100%;max-width:400px;box-shadow:var(--sh);text-align:center}
+.lbox h1{margin:6px 0 2px;font-size:24px}.lbox p{margin:0 0 22px;color:var(--mut)}
+.logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#8a2bf5,#2160ff);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.in{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--bd);background:var(--sf2);padding:0 14px;outline:0;margin-bottom:12px}
+.in:focus{border-color:var(--pri)}textarea.in{height:auto;padding:12px 14px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:0 16px;height:42px;cursor:pointer;font-weight:600;background:var(--sf2);border:1px solid var(--bd);white-space:nowrap}
+.btn.p{background:linear-gradient(90deg,#8a2bf5,#2160ff);color:#fff;border:0}
+.btn.ok{background:var(--ok);color:#fff;border:0}.btn.bad{background:var(--bad);color:#fff;border:0}.btn.sm{height:34px;padding:0 12px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:default}.lbox .btn{width:100%;height:50px;font-size:16px}
+.err{color:var(--bad);min-height:22px;font-size:14px;margin:4px 0 10px}
+.shell{display:flex;min-height:100vh}
+.side{width:240px;background:linear-gradient(180deg,#3b1d9e,#1d3fb8);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;flex:none}
+.side .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:4px 8px 18px}
+.side .brand .logo{width:38px;height:38px;font-size:20px;border-radius:12px;margin:0;background:rgba(255,255,255,.2)}
+.nav{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:#e6e6ff;background:none;border:0;cursor:pointer;text-align:start;width:100%}
+.nav:hover{background:rgba(255,255,255,.12)}.nav.on{background:#fff;color:#4a2bd0;font-weight:700}
+.nav .bd{margin-inline-start:auto;background:#ff5d73;color:#fff;border-radius:99px;font-size:12px;padding:0 8px}
+.side .sp{flex:1}.side small{opacity:.75;padding:0 10px;word-break:break-all}
+.main{flex:1;min-width:0;padding:22px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.top h2{margin:0;font-size:22px;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
+.card .l{color:var(--mut);font-size:13.5px}.card .v{font-size:28px;font-weight:800;margin-top:2px}.card .s{font-size:12.5px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:18px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);overflow:hidden}
+.box h3{margin:0 0 12px;font-size:16px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}
+th{font-size:13px;color:var(--mut);font-weight:600;text-align:start;padding:10px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid var(--bd);font-size:14px;vertical-align:middle}
+tbody tr.rw{cursor:pointer}tbody tr.rw:hover{background:var(--sf2)}
+.em{direction:ltr;text-align:start;display:inline-block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;background:var(--sf2);border:1px solid var(--bd);color:var(--mut)}
+.tag.pro{background:#efeaff;color:#5b1fd6;border-color:#d8ccff}.tag.bad{background:#fde8e8;color:var(--bad);border-color:#f7c4c4}.tag.ok{background:#e4f6ec;color:var(--ok);border-color:#bfe8d0}.tag.warn{background:#fff3dc;color:var(--warn);border-color:#f3dfae}
+[data-t=dark] .tag.pro{background:#2a2350;color:#cfc0ff;border-color:#40367a}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar .in{margin:0;height:42px;flex:1;min-width:160px}.bar select.in{flex:none;min-width:120px}
+.pg{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;color:var(--mut)}
+.mut{color:var(--mut)}.empty{text-align:center;color:var(--mut);padding:30px 0}
+.ov{position:fixed;inset:0;background:rgba(20,18,50,.5);z-index:50;display:flex;justify-content:flex-start}
+.dr{background:var(--sf);width:min(460px,100%);height:100%;overflow:auto;padding:20px;box-shadow:var(--sh)}
+.dr h3{margin:0}.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:14px 0;font-size:14px}.kv span:nth-child(odd){color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.acts .in{width:90px;margin:0;height:42px}
+.hr{height:1px;background:var(--bd);margin:16px 0}
+.mdl{margin:auto;background:var(--sf);border-radius:20px;padding:22px;max-width:360px;width:calc(100% - 32px);text-align:center}
+.mdl .acts{justify-content:center}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#2f3256;color:#fff;padding:10px 18px;border-radius:14px;z-index:99;box-shadow:var(--sh)}
+.chart{width:100%;height:120px}.chart rect{fill:url(#cg)}.chart text{font-size:9px;fill:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}.row .g{flex:1;min-width:0}
+.sw{display:flex;align-items:center;gap:8px;margin:8px 0 14px}
+@media(max-width:820px){.shell{flex-direction:column}.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;gap:6px;align-items:center}.side .brand{padding:0 8px;white-space:nowrap}.side .sp,.side small{display:none}.nav{width:auto;white-space:nowrap;padding:8px 12px}.main{padding:14px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const FB={apiKey:'AIzaSyCipeUHdYwwAHiNGa3PwHuK3bbhp4zDddI',projectId:'karmatepro'};
+const DB='https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n||0).toLocaleString('fa-IR');
+const fd=ms=>ms?new Date(ms).toLocaleDateString('fa-IR'):'—';
+const fdt=ms=>ms?new Date(ms).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'}):'—';
+const fsz=b=>!b?'—':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const DAY=864e5;
+/* ---------- auth ---------- */
+let ses=null;try{ses=JSON.parse(sessionStorage.getItem('kpa'))}catch(e){}
+const saveSes=()=>{try{ses?sessionStorage.setItem('kpa',JSON.stringify(ses)):sessionStorage.removeItem('kpa')}catch(e){}};
+async function tok(){
+ if(!ses)throw new Error('NO_SESSION');if(ses.exp>Date.now())return ses.idt;
+ const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(ses.rt)});
+ const j=await r.json();if(!r.ok)throw new Error('SESSION_EXPIRED');
+ ses.idt=j.id_token;ses.rt=j.refresh_token||ses.rt;ses.exp=Date.now()+(Number(j.expires_in||3600)-60)*1000;saveSes();return ses.idt}
+async function api(m,url,b){
+ const r=await fetch(url,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+await tok()},body:b?JSON.stringify(b):undefined});
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error((j&&j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}return j}
+const dec=d=>{const o={id:d.name.split('/').pop(),_ct:Date.parse(d.createTime)||0};for(const k in d.fields||{}){const x=d.fields[k];o[k]=x.stringValue!==undefined?x.stringValue:x.integerValue!==undefined?Number(x.integerValue):x.booleanValue!==undefined?x.booleanValue:x.doubleValue!==undefined?x.doubleValue:null}return o};
+const enc=v=>typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)};
+async function list(col,extra,max){let out=[],pt='';do{const j=await api('GET',DB+'/'+col+'?pageSize=300'+(extra||'')+(pt?'&pageToken='+encodeURIComponent(pt):''));(j.documents||[]).forEach(d=>out.push(dec(d)));pt=j.nextPageToken||''}while(pt&&(!max||out.length<max));return out}
+async function put(path,o){const f={};for(const k in o)f[k]=enc(o[k]);return api('PATCH',DB+'/'+path+'?'+Object.keys(o).map(k=>'updateMask.fieldPaths='+k).join('&'),{fields:f})}
+const errTxt=e=>{const m=String(e&&e.message||'');
+ if(e instanceof TypeError)return'اتصال اینترنت برقرار نیست.';
+ if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return'ایمیل یا رمز عبور اشتباه است.';
+ if(/TOO_MANY/.test(m))return'تلاش‌های زیاد؛ کمی بعد دوباره امتحان کنید.';
+ if(e.status===403||/PERMISSION/i.test(m))return'دسترسی رد شد (قوانین Firestore یا ادمین بودن را بررسی کنید).';
+ return'خطا: '+m.slice(0,80)};
+/* ---------- state ---------- */
+const st={view:'dash',users:[],plans:{},reqs:[],admins:[],logs:[],cfg:{},q:'',flt:'all',sort:'ts',page:0,sel:null,busy:false,theme:(()=>{try{return localStorage.getItem('kpat')||'light'}catch(e){return'light'}})(),err:''};
+document.documentElement.dataset.t=st.theme;
+const U=()=>st.users.map(u=>{const p=st.plans[u.id]||{};return{uid:u.id,n:u.n||0,ts:u.ts||0,size:u.size||0,email:u.email||p.email||'',cr:u.created||u._ct,plan:p,pro:(p.exp||0)>Date.now(),blocked:p.blocked===1}});
+const getU=id=>U().find(u=>u.uid===id);
+/* ---------- helpers ---------- */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function ask(msg,okTxt){return new Promise(res=>{const o=document.createElement('div');o.className='ov';o.style.zIndex=80;o.innerHTML=`<div class="mdl"><p>${esc(msg)}</p><div class="acts"><button class="btn bad" id="y">${esc(okTxt||'تأیید')}</button><button class="btn" id="n">انصراف</button></div></div>`;document.body.appendChild(o);o.querySelector('#y').onclick=()=>{o.remove();res(true)};o.querySelector('#n').onclick=()=>{o.remove();res(false)}})}
+async function log(action,target){try{await api('POST',DB+'/logs',{fields:{ts:enc(Date.now()),admin:enc(ses.email),action:enc(action),target:enc(target||'')}})}catch(e){}}
+async function reload(){
+ st.busy=true;draw();
+ try{
+  const [u,p,r,a,l,c]=await Promise.all([list('users'),list('plans'),list('requests','&orderBy=ts%20desc',300).catch(()=>[]),list('admins'),list('logs','&orderBy=ts%20desc',100).catch(()=>[]),api('GET',DB+'/config/app').then(d=>dec(d)).catch(()=>({}))]);
+  st.users=u;st.plans={};p.forEach(x=>st.plans[x.id]=x);st.reqs=r;st.admins=a;st.logs=l;st.cfg=c;st.err=''}
+ catch(e){st.err=errTxt(e)}
+ st.busy=false;draw()}
+/* ---------- login ---------- */
+function loginView(){return`<div class="login"><div class="lbox"><div class="logo">K</div><h1>KarmatePro</h1><p>پنل مدیریت</p>
+<input class="in" id="em" type="email" dir="ltr" placeholder="ایمیل ادمین" autocomplete="username">
+<input class="in" id="pw" type="password" dir="ltr" placeholder="رمز عبور" autocomplete="current-password">
+<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button></div></div>`}
+async function doLogin(){
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,e=$('#le'),b=$('#lg');
+ if(!em||pw.length<6){e.textContent='ایمیل و رمز عبور را وارد کنید.';return}
+ b.disabled=true;e.textContent='لطفاً صبر کنید…';
+ try{
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});
+  const j=await r.json();if(!r.ok){const x=new Error(j.error&&j.error.message);throw x}
+  ses={uid:j.localId,email:j.email,rt:j.refreshToken,idt:j.idToken,exp:Date.now()+(Number(j.expiresIn)-60)*1000};saveSes();
+  try{await api('GET',DB+'/admins/'+ses.uid)}catch(x){ses=null;saveSes();e.textContent='این حساب ادمین نیست.';b.disabled=false;return}
+  st.err='';await reload()
+ }catch(x){e.textContent=errTxt(x);b.disabled=false}}
+/* ---------- views ---------- */
+const NAV=[['dash','داشبورد','▦'],['users','کاربران','☺'],['reqs','درخواست‌ها','✉'],['ann','اعلان‌ها','✦'],['adm','ادمین‌ها','★'],['logs','گزارش‌ها','☰']];
+function shell(body){
+ const pend=st.reqs.filter(r=>r.status==='pending').length;
+ return`<div class="shell"><aside class="side"><div class="brand"><div class="logo">K</div>KarmatePro</div>${NAV.map(n=>`<button class="nav${st.view===n[0]?' on':''}" data-a="nav" data-v="${n[0]}"><span>${n[2]}</span>${n[1]}${n[0]==='reqs'&&pend?`<span class="bd">${nf(pend)}</span>`:''}</button>`).join('')}<div class="sp"></div><small dir="ltr">${esc(ses.email)}</small><button class="nav" data-a="theme"><span>◐</span>تم تیره/روشن</button><button class="nav" data-a="out"><span>⏻</span>خروج</button></aside><main class="main">${st.err?`<div class="box" style="margin-bottom:14px;color:var(--bad)">${esc(st.err)}</div>`:''}${body}</main></div>`}
+function bars(arr){
+ const mx=Math.max(1,...arr.map(a=>a.v)),w=300,h=100,bw=w/arr.length;
+ return`<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2bf5"/><stop offset="1" stop-color="#2160ff"/></linearGradient></defs>${arr.map((a,i)=>{const bh=a.v/mx*h;return`<rect x="${i*bw+1.5}" y="${h-bh}" width="${bw-3}" height="${Math.max(bh,a.v?2:0.8)}" rx="2"><title>${esc(a.l)}: ${nf(a.v)}</title></rect>`}).join('')}</svg><div class="mut" style="display:flex;justify-content:space-between;font-size:12px"><span>${esc(arr[0].l)}</span><span>${esc(arr[arr.length-1].l)}</span></div>`}
+function series(key,days){const now=new Date();now.setHours(0,0,0,0);const out=[];for(let i=days-1;i>=0;i--){const s=now.getTime()-i*DAY;out.push({s,l:fd(s),v:0})}
+ U().forEach(u=>{const t=u[key];if(!t)return;const d=out.find(o=>t>=o.s&&t<o.s+DAY);if(d)d.v++});return out}
+function dashView(){
+ const us=U(),now=Date.now();
+ const tot=us.length,n7=us.filter(u=>u.cr&&now-u.cr<7*DAY).length,a1=us.filter(u=>u.ts&&now-u.ts<DAY).length,a7=us.filter(u=>u.ts&&now-u.ts<7*DAY).length,pro=us.filter(u=>u.pro).length,bl=us.filter(u=>u.blocked).length,sz=us.reduce((a,u)=>a+u.size,0);
+ const card=(l,v,s)=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||'&nbsp;'}</div></div>`;
+ const recent=[...us].sort((a,b)=>b.cr-a.cr).slice(0,6);
+ return shell(`<div class="top"><h2>داشبورد</h2><button class="btn p" data-a="reload" ${st.busy?'disabled':''}>${st.busy?'در حال بارگذاری…':'↻ بروزرسانی'}</button></div>
+<div class="cards">${card('کل کاربران',nf(tot),'')}${card('عضو جدید (۷ روز)',nf(n7),'')}${card('فعال امروز',nf(a1),'')}${card('فعال ۷ روز اخیر',nf(a7),tot?nf(Math.round(a7/tot*100))+'٪ کاربران':'')}${card('پلن فعال',nf(pro),'')}${card('مسدود',nf(bl),'')}${card('حجم کل داده‌ها',fsz(sz),'')}${card('درخواست در انتظار',nf(st.reqs.filter(r=>r.status==='pending').length),'')}</div>
+<div class="grid2"><div class="box"><h3>ثبت‌نام جدید (۳۰ روز اخیر)</h3>${bars(series('cr',30))}</div><div class="box"><h3>فعالیت همگام‌سازی (۱۴ روز اخیر)</h3>${bars(series('ts',14))}</div></div>
+<div class="box"><h3>آخرین کاربران</h3>${recent.length?recent.map(u=>`<div class="row"><span class="em g">${esc(u.email||u.uid)}</span><span class="mut">${fd(u.cr)}</span>${u.pro?'<span class="tag pro">Pro</span>':''}</div>`).join(''):'<div class="empty">هنوز کاربری نیست.</div>'}</div>`)}
+function filtered(){
+ let us=U();const q=st.q.trim().toLowerCase();
+ if(q)us=us.filter(u=>u.email.toLowerCase().includes(q)||u.uid.toLowerCase().includes(q));
+ const now=Date.now();
+ if(st.flt==='pro')us=us.filter(u=>u.pro);else if(st.flt==='free')us=us.filter(u=>!u.pro);else if(st.flt==='blocked')us=us.filter(u=>u.blocked);else if(st.flt==='inactive')us=us.filter(u=>!u.ts||now-u.ts>30*DAY);
+ const k=st.sort;us.sort((a,b)=>k==='email'?a.email.localeCompare(b.email):k==='size'?b.size-a.size:k==='cr'?b.cr-a.cr:b.ts-a.ts);return us}
+function usersTable(){
+ const us=filtered(),per=25,pages=Math.max(1,Math.ceil(us.length/per));if(st.page>=pages)st.page=pages-1;const rows=us.slice(st.page*per,st.page*per+per);
+ return`<div class="tw"><table><thead><tr><th>ایمیل</th><th>ثبت‌نام</th><th>آخرین همگام‌سازی</th><th>حجم</th><th>پلن</th><th>وضعیت</th></tr></thead><tbody>${rows.map(u=>`<tr class="rw" data-a="open" data-v="${esc(u.uid)}"><td><span class="em">${esc(u.email||u.uid)}</span></td><td>${fd(u.cr)}</td><td>${fdt(u.ts)}</td><td>${fsz(u.size)}</td><td>${u.pro?`<span class="tag pro">Pro تا ${fd(u.plan.exp)}</span>`:'<span class="tag">رایگان</span>'}</td><td>${u.blocked?'<span class="tag bad">مسدود</span>':'<span class="tag ok">فعال</span>'}</td></tr>`).join('')}</tbody></table>${rows.length?'':'<div class="empty">کاربری پیدا نشد.</div>'}</div>
+<div class="pg"><button class="btn sm" data-a="pg" data-v="-1" ${st.page<=0?'disabled':''}>قبلی</button><span>${nf(st.page+1)} از ${nf(pages)} · ${nf(us.length)} کاربر</span><button class="btn sm" data-a="pg" data-v="1" ${st.page>=pages-1?'disabled':''}>بعدی</button></div>`}
+function usersView(){
+ return shell(`<div class="top"><h2>کاربران</h2><button class="btn" data-a="csv">⇩ خروجی CSV</button><button class="btn p" data-a="reload" ${st.busy?'disabled':''}>↻</button></div>
+<div class="box"><div class="bar"><input class="in" id="q" placeholder="جستجوی ایمیل یا UID…" value="${esc(st.q)}"><select class="in" id="flt">${[['all','همه'],['pro','پلن فعال'],['free','رایگان'],['blocked','مسدود'],['inactive','غیرفعال (۳۰ روز)']].map(o=>`<option value="${o[0]}"${st.flt===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select><select class="in" id="srt">${[['ts','آخرین فعالیت'],['cr','تاریخ ثبت‌نام'],['size','حجم'],['email','ایمیل']].map(o=>`<option value="${o[0]}"${st.sort===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div><div id="ut">${usersTable()}</div></div>`)}
+function drawer(){
+ const u=st.sel&&getU(st.sel);if(!u)return'';
+ return`<div class="ov" data-a="closedr"><div class="dr"><div class="top"><h3 style="flex:1">جزئیات کاربر</h3><button class="btn sm" data-a="closedr">✕</button></div>
+<div class="kv"><span>ایمیل</span><span class="em" style="max-width:100%">${esc(u.email||'—')}</span><span>UID</span><span dir="ltr" style="word-break:break-all">${esc(u.uid)} <button class="btn sm" data-a="copy" data-v="${esc(u.uid)}">کپی</button></span><span>ثبت‌نام</span><span>${fdt(u.cr)}</span><span>آخرین همگام‌سازی</span><span>${fdt(u.ts)}</span><span>حجم داده</span><span>${fsz(u.size)} (${nf(u.n)} بخش)</span><span>پلن</span><span>${u.pro?`<span class="tag pro">Pro تا ${fd(u.plan.exp)}</span>`:'<span class="tag">رایگان</span>'}</span><span>وضعیت</span><span>${u.blocked?'<span class="tag bad">مسدود</span>':'<span class="tag ok">فعال</span>'}</span></div>
+<div class="hr"></div><b>پلن</b><div class="acts"><input class="in" id="gd" type="number" min="1" value="30" dir="ltr"><button class="btn ok sm" data-a="grant" data-v="${esc(u.uid)}">فعال‌سازی / تمدید (روز)</button>${u.pro?`<button class="btn sm" data-a="revoke" data-v="${esc(u.uid)}">لغو پلن</button>`:''}</div>
+<div class="hr"></div><b>یادداشت ادمین</b><textarea class="in" id="nt" rows="3" maxlength="300" style="margin-top:8px">${esc(u.plan.note||'')}</textarea><button class="btn sm" data-a="note" data-v="${esc(u.uid)}">ذخیرهٔ یادداشت</button>
+<div class="hr"></div><b>مدیریت حساب</b><div class="acts">${u.blocked?`<button class="btn ok sm" data-a="unblock" data-v="${esc(u.uid)}">رفع مسدودی</button>`:`<button class="btn bad sm" data-a="block" data-v="${esc(u.uid)}">مسدود کردن</button>`}<button class="btn sm" data-a="mkadmin" data-v="${esc(u.uid)}">ارتقا به ادمین</button><button class="btn bad sm" data-a="deldata" data-v="${esc(u.uid)}">حذف داده‌های ابری</button></div>
+<p class="mut" style="font-size:13px">کاربر مسدود دیگر نمی‌تواند داده‌اش را ذخیره کند و در برنامه از حساب خارج می‌شود. محتوای داده‌های کاربر برای ادمین قابل مشاهده نیست.</p></div></div>`}
+function reqsView(){
+ return shell(`<div class="top"><h2>درخواست‌های خرید</h2><button class="btn p" data-a="reload">↻</button></div><div class="box"><div class="tw"><table><thead><tr><th>ایمیل</th><th>پلن</th><th>توضیح پرداخت</th><th>تاریخ</th><th>وضعیت</th><th></th></tr></thead><tbody>${st.reqs.map(r=>`<tr><td><span class="em">${esc(r.email)}</span></td><td>${esc(r.plan)}</td><td>${esc(r.note)}</td><td>${fdt(r.ts)}</td><td><span class="tag ${r.status==='approved'?'ok':r.status==='rejected'?'bad':'warn'}">${r.status==='approved'?'تأیید شد':r.status==='rejected'?'رد شد':'در انتظار'}</span></td><td>${r.status==='pending'?`<button class="btn ok sm" data-a="rok" data-v="${esc(r.id)}">تأیید</button> <button class="btn bad sm" data-a="rno" data-v="${esc(r.id)}">رد</button>`:''}</td></tr>`).join('')}</tbody></table>${st.reqs.length?'':'<div class="empty">درخواستی ثبت نشده است.</div>'}</div></div>`)}
+function annView(){
+ const c=st.cfg||{};
+ return shell(`<div class="top"><h2>اعلان‌ها</h2></div><div class="box"><h3>اطلاعیه برای همهٔ کاربران</h3><p class="mut">متن اطلاعیه یک‌بار هنگام باز کردن برنامه به هر کاربر نشان داده می‌شود.</p><textarea class="in" id="an" rows="4" maxlength="500" placeholder="متن اطلاعیه…">${esc(c.announce||'')}</textarea><label class="sw"><input type="checkbox" id="ao" ${c.announceOn===1?'checked':''}> نمایش فعال باشد</label><button class="btn p" data-a="ann">انتشار</button>${c.announceTs?`<p class="mut">آخرین انتشار: ${fdt(c.announceTs)}</p>`:''}</div>`)}
+function admView(){
+ const em=id=>{const u=st.users.find(x=>x.id===id);return u&&u.email||(st.plans[id]||{}).email||''};
+ return shell(`<div class="top"><h2>ادمین‌ها</h2></div><div class="box"><h3>ادمین‌های فعلی</h3>${st.admins.map(a=>`<div class="row"><div class="g"><span class="em">${esc(a.email||em(a.id)||'—')}</span><div class="mut" dir="ltr" style="font-size:12px">${esc(a.id)}</div></div>${a.id===ses.uid?'<span class="tag">شما</span>':`<button class="btn bad sm" data-a="rmadmin" data-v="${esc(a.id)}">حذف</button>`}</div>`).join('')||'<div class="empty">—</div>'}<div class="hr"></div><b>افزودن ادمین</b><p class="mut">ایمیل یا UID کاربر را بنویسید (کاربر باید قبلاً در برنامه وارد شده باشد).</p><div class="bar"><input class="in" id="na" dir="ltr" placeholder="ایمیل یا UID"><button class="btn p" data-a="addadmin">افزودن</button></div></div>`)}
+function logsView(){
+ return shell(`<div class="top"><h2>گزارش فعالیت ادمین‌ها</h2><button class="btn p" data-a="reload">↻</button></div><div class="box"><div class="tw"><table><thead><tr><th>زمان</th><th>ادمین</th><th>عملیات</th><th>هدف</th></tr></thead><tbody>${st.logs.map(l=>`<tr><td>${fdt(l.ts)}</td><td><span class="em">${esc(l.admin)}</span></td><td>${esc(l.action)}</td><td><span class="em">${esc(l.target)}</span></td></tr>`).join('')}</tbody></table>${st.logs.length?'':'<div class="empty">گزارشی نیست.</div>'}</div></div>`)}
+function draw(){
+ const app=$('#app');
+ if(!ses){app.innerHTML=loginView();$('#lg').onclick=doLogin;$('#pw').onkeydown=e=>{if(e.key==='Enter')doLogin()};return}
+ const v={dash:dashView,users:usersView,reqs:reqsView,ann:annView,adm:admView,logs:logsView}[st.view]();
+ app.innerHTML=v+drawer();
+ const q=$('#q');if(q){q.oninput=()=>{st.q=q.value;st.page=0;$('#ut').innerHTML=usersTable()};$('#flt').onchange=e=>{st.flt=e.target.value;st.page=0;$('#ut').innerHTML=usersTable()};$('#srt').onchange=e=>{st.sort=e.target.value;$('#ut').innerHTML=usersTable()}}}
+/* ---------- actions ---------- */
+const ACT={
+ nav(v){st.view=v;st.page=0;draw()},theme(){st.theme=st.theme==='dark'?'light':'dark';document.documentElement.dataset.t=st.theme;try{localStorage.setItem('kpat',st.theme)}catch(e){}},
+ out(){ses=null;saveSes();st.err='';draw()},reload(){return reload()},
+ open(v){st.sel=v;draw()},closedr(){st.sel=null;draw()},
+ pg(v){st.page+=Number(v);$('#ut').innerHTML=usersTable()},
+ copy(v){navigator.clipboard&&navigator.clipboard.writeText(v).then(()=>toast('کپی شد'))},
+ csv(){const rows=[['email','uid','created','last_sync','size_bytes','plan_until','blocked']].concat(filtered().map(u=>[u.email,u.uid,u.cr?new Date(u.cr).toISOString():'',u.ts?new Date(u.ts).toISOString():'',u.size,u.plan.exp?new Date(u.plan.exp).toISOString():'',u.blocked?1:0]));
+  const b=new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='karmatepro-users.csv';a.click()},
+ async grant(uid){const d=Math.max(1,Number($('#gd').value)||30),u=getU(uid);await put('plans/'+uid,{plan:'pro',exp:Math.max(Date.now(),u.plan.exp||0)+d*DAY,email:u.email,updatedAt:Date.now()});await log('فعال‌سازی پلن '+d+' روز',u.email||uid);toast('پلن فعال شد');await reload()},
+ async revoke(uid){const u=getU(uid);if(!await ask('پلن این کاربر لغو شود؟'))return;await put('plans/'+uid,{plan:'free',exp:0,email:u.email,updatedAt:Date.now()});await log('لغو پلن',u.email||uid);await reload()},
+ async note(uid){const u=getU(uid);await put('plans/'+uid,{note:$('#nt').value.trim(),email:u.email,updatedAt:Date.now()});await log('ثبت یادداشت',u.email||uid);toast('ذخیره شد');await reload()},
+ async block(uid){const u=getU(uid);if(!await ask('این کاربر مسدود شود؟'))return;await put('plans/'+uid,{blocked:1,email:u.email,updatedAt:Date.now()});await log('مسدود کردن',u.email||uid);await reload()},
+ async unblock(uid){const u=getU(uid);await put('plans/'+uid,{blocked:0,email:u.email,updatedAt:Date.now()});await log('رفع مسدودی',u.email||uid);await reload()},
+ async mkadmin(uid){const u=getU(uid);if(!await ask('این کاربر ادمین شود؟ او به این پنل دسترسی کامل خواهد داشت.'))return;await put('admins/'+uid,{email:u.email,addedBy:ses.email,ts:Date.now()});await log('افزودن ادمین',u.email||uid);toast('ادمین شد');await reload()},
+ async deldata(uid){const u=getU(uid);if(!await ask('تمام داده‌های ابری این کاربر برای همیشه حذف شود؟ این کار برگشت‌پذیر نیست.','حذف'))return;
+  const base='projects/'+FB.projectId+'/databases/(default)/documents/users/'+uid,w=[{delete:base}];for(let i=0;i<Math.max(u.n,1);i++)w.push({delete:base+'/chunks/c'+i});
+  await api('POST',DB+':commit',{writes:w});await log('حذف داده‌های ابری',u.email||uid);st.sel=null;toast('حذف شد');await reload()},
+ async ann(){const t=$('#an').value.trim();await put('config/app',{announce:t,announceOn:$('#ao').checked&&t?1:0,announceTs:Date.now()});await log('انتشار اطلاعیه',t.slice(0,40));toast('منتشر شد');await reload()},
+ async addadmin(){const v=$('#na').value.trim();if(!v)return;const u=st.users.find(x=>x.id===v||(x.email||'').toLowerCase()===v.toLowerCase());if(!u){toast('کاربری با این مشخصات پیدا نشد.');return}
+  await put('admins/'+u.id,{email:u.email||'',addedBy:ses.email,ts:Date.now()});await log('افزودن ادمین',u.email||u.id);toast('ادمین اضافه شد');await reload()},
+ async rmadmin(id){if(!await ask('این ادمین حذف شود؟'))return;await api('DELETE',DB+'/admins/'+id);await log('حذف ادمین',id);await reload()},
+ async rok(id){const r=st.reqs.find(x=>x.id===id),cur=st.plans[r.uid]||{};await put('plans/'+r.uid,{plan:'pro',exp:Math.max(Date.now(),cur.exp||0)+(r.days||30)*DAY,email:r.email,updatedAt:Date.now()});await put('requests/'+id,{status:'approved',decidedAt:Date.now()});await log('تأیید درخواست',r.email);await reload()},
+ async rno(id){const r=st.reqs.find(x=>x.id===id);await put('requests/'+id,{status:'rejected',decidedAt:Date.now()});await log('رد درخواست',r.email);await reload()}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;if(b.dataset.a==='closedr'&&e.target.closest('.dr')&&!e.target.closest('button'))return;
+ try{await ACT[b.dataset.a](b.dataset.v)}catch(x){toast(errTxt(x))}});
+if(ses){tok().then(()=>reload()).catch(()=>{ses=null;saveSes();draw()})}else draw();
+</script>
+</body>
+</html>
