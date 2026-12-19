@@ -116,7 +116,7 @@ async function reload(){
 function loginView(){return`<div class="login"><div class="lbox"><div class="logo">K</div><h1>KarmatePro</h1><p>پنل مدیریت</p>
 <input class="in" id="em" type="email" dir="ltr" placeholder="ایمیل ادمین" autocomplete="username">
 <input class="in" id="pw" type="password" dir="ltr" placeholder="رمز عبور" autocomplete="current-password">
-<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button></div></div>`}
+<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button><button class="btn" id="fp" style="margin-top:10px;height:42px;font-size:14px;width:100%">فراموشی رمز عبور</button></div></div>`}
 async function doLogin(){
  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,e=$('#le'),b=$('#lg');
  if(!em||pw.length<6){e.textContent='ایمیل و رمز عبور را وارد کنید.';return}
@@ -128,6 +128,16 @@ async function doLogin(){
   try{await api('GET',DB+'/admins/'+ses.uid)}catch(x){ses=null;saveSes();e.textContent='این حساب ادمین نیست.';b.disabled=false;return}
   st.err='';await reload()
  }catch(x){e.textContent=errTxt(x);b.disabled=false}}
+async function doReset(){
+ const em=$('#em').value.trim().toLowerCase(),e=$('#le'),b=$('#fp');
+ if(!/^\S+@\S+\.\S+$/.test(em)){e.style.color='var(--bad)';e.textContent='اول ایمیل خود را در کادر بالا بنویسید.';return}
+ b.disabled=true;e.style.color='var(--mut)';e.textContent='در حال ارسال…';
+ try{
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email:em})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message);
+  e.style.color='var(--ok)';e.textContent='لینک تغییر رمز به ایمیل شما ارسال شد (پوشهٔ Spam را هم ببینید).'
+ }catch(x){e.style.color='var(--bad)';e.textContent=/EMAIL_NOT_FOUND/.test(String(x.message))?'حسابی با این ایمیل پیدا نشد.':errTxt(x)}
+ b.disabled=false}
 /* ---------- views ---------- */
 const NAV=[['dash','داشبورد','▦'],['users','کاربران','☺'],['reqs','درخواست‌ها','✉'],['ann','اعلان‌ها','✦'],['adm','ادمین‌ها','★'],['logs','گزارش‌ها','☰']];
 function shell(body){
@@ -180,7 +190,7 @@ function logsView(){
  return shell(`<div class="top"><h2>گزارش فعالیت ادمین‌ها</h2><button class="btn p" data-a="reload">↻</button></div><div class="box"><div class="tw"><table><thead><tr><th>زمان</th><th>ادمین</th><th>عملیات</th><th>هدف</th></tr></thead><tbody>${st.logs.map(l=>`<tr><td>${fdt(l.ts)}</td><td><span class="em">${esc(l.admin)}</span></td><td>${esc(l.action)}</td><td><span class="em">${esc(l.target)}</span></td></tr>`).join('')}</tbody></table>${st.logs.length?'':'<div class="empty">گزارشی نیست.</div>'}</div></div>`)}
 function draw(){
  const app=$('#app');
- if(!ses){app.innerHTML=loginView();$('#lg').onclick=doLogin;$('#pw').onkeydown=e=>{if(e.key==='Enter')doLogin()};return}
+ if(!ses){app.innerHTML=loginView();$('#lg').onclick=doLogin;$('#fp').onclick=doReset;$('#pw').onkeydown=e=>{if(e.key==='Enter')doLogin()};return}
  const v={dash:dashView,users:usersView,reqs:reqsView,ann:annView,adm:admView,logs:logsView}[st.view]();
  app.innerHTML=v+drawer();
  const q=$('#q');if(q){q.oninput=()=>{st.q=q.value;st.page=0;$('#ut').innerHTML=usersTable()};$('#flt').onchange=e=>{st.flt=e.target.value;st.page=0;$('#ut').innerHTML=usersTable()};$('#srt').onchange=e=>{st.sort=e.target.value;$('#ut').innerHTML=usersTable()}}}
