@@ -116,7 +116,7 @@ async function reload(){
 function loginView(){return`<div class="login"><div class="lbox"><div class="logo">K</div><h1>KarmatePro</h1><p>پنل مدیریت</p>
 <input class="in" id="em" type="email" dir="ltr" placeholder="ایمیل ادمین" autocomplete="username">
 <input class="in" id="pw" type="password" dir="ltr" placeholder="رمز عبور" autocomplete="current-password">
-<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button><button class="btn" id="fp" style="margin-top:10px;height:42px;font-size:14px;width:100%">فراموشی رمز عبور</button></div></div>`}
+<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button><button class="btn" id="fp" style="margin-top:10px;height:42px;font-size:14px;width:100%">فراموشی رمز عبور</button><div class="mut" style="font-size:11px;margin-top:14px">نسخهٔ پنل: ۳</div></div></div>`}
 async function doLogin(){
  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,e=$('#le'),b=$('#lg');
  if(!em||pw.length<6){e.textContent='ایمیل و رمز عبور را وارد کنید.';return}
@@ -125,7 +125,11 @@ async function doLogin(){
   const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});
   const j=await r.json();if(!r.ok){const x=new Error(j.error&&j.error.message);throw x}
   ses={uid:j.localId,email:j.email,rt:j.refreshToken,idt:j.idToken,exp:Date.now()+(Number(j.expiresIn)-60)*1000};saveSes();
-  try{await api('GET',DB+'/admins/'+ses.uid)}catch(x){ses=null;saveSes();e.textContent='این حساب ادمین نیست.';b.disabled=false;return}
+  try{await api('GET',DB+'/admins/'+ses.uid)}catch(x){const uid=ses.uid;ses=null;saveSes();b.disabled=false;e.style.color='var(--bad)';
+   if(x.status===403)e.textContent='دسترسی رد شد: قوانین Firestore (تب Rules) را منتشر (Publish) کنید.';
+   else if(x.status===404)e.innerHTML='این حساب در مجموعهٔ admins نیست.<br>UID این حساب (نگه دارید و کپی کنید):<br><b dir="ltr" style="user-select:all;word-break:break-all;display:block;margin:6px 0">'+esc(uid)+'</b>این را دقیقاً به‌عنوان Document ID در Firestore ← admins بسازید.';
+   else e.textContent=errTxt(x);
+   return}
   st.err='';await reload()
  }catch(x){e.textContent=errTxt(x);b.disabled=false}}
 async function doReset(){
