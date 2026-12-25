@@ -116,7 +116,7 @@ async function reload(){
 function loginView(){return`<div class="login"><div class="lbox"><div class="logo">K</div><h1>KarmatePro</h1><p>پنل مدیریت</p>
 <input class="in" id="em" type="email" dir="ltr" placeholder="ایمیل ادمین" autocomplete="username">
 <input class="in" id="pw" type="password" dir="ltr" placeholder="رمز عبور" autocomplete="current-password">
-<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button><button class="btn" id="fp" style="margin-top:10px;height:42px;font-size:14px;width:100%">فراموشی رمز عبور</button><div class="mut" style="font-size:11px;margin-top:14px">نسخهٔ پنل: ۴</div></div></div>`}
+<div class="err" id="le">${esc(st.err)}</div><button class="btn p" id="lg">ورود</button><button class="btn" id="fp" style="margin-top:10px;height:42px;font-size:14px;width:100%">فراموشی رمز عبور</button><div class="mut" style="font-size:11px;margin-top:14px">نسخهٔ پنل: ۵</div></div></div>`}
 async function doLogin(){
  const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,e=$('#le'),b=$('#lg');
  if(!em||pw.length<6){e.textContent='ایمیل و رمز عبور را وارد کنید.';return}
@@ -143,10 +143,10 @@ async function doReset(){
  }catch(x){e.style.color='var(--bad)';e.textContent=/EMAIL_NOT_FOUND/.test(String(x.message))?'حسابی با این ایمیل پیدا نشد.':errTxt(x)}
  b.disabled=false}
 /* ---------- views ---------- */
-const NAV=[['dash','داشبورد','▦'],['users','کاربران','☺'],['reqs','درخواست‌ها','✉'],['ntf','ارسال اعلان','🔔'],['ann','اطلاعیه','✦'],['adm','ادمین‌ها','★'],['logs','گزارش‌ها','☰']];
+const NAV=[['dash','داشبورد','▦'],['users','کاربران','☺'],['reqs','درخواست‌ها','✉'],['sup','پشتیبانی','💬'],['ntf','ارسال اعلان','🔔'],['ann','اطلاعیه','✦'],['adm','ادمین‌ها','★'],['logs','گزارش‌ها','☰']];
 function shell(body){
  const pend=st.reqs.filter(r=>r.status==='pending').length;
- return`<div class="shell"><aside class="side"><div class="brand"><div class="logo">K</div>KarmatePro</div>${NAV.map(n=>`<button class="nav${st.view===n[0]?' on':''}" data-a="nav" data-v="${n[0]}"><span>${n[2]}</span>${n[1]}${n[0]==='reqs'&&pend?`<span class="bd">${nf(pend)}</span>`:''}</button>`).join('')}<div class="sp"></div><small dir="ltr">${esc(ses.email)}</small><button class="nav" data-a="theme"><span>◐</span>تم تیره/روشن</button><button class="nav" data-a="out"><span>⏻</span>خروج</button></aside><main class="main">${st.err?`<div class="box" style="margin-bottom:14px;color:var(--bad)">${esc(st.err)}</div>`:''}${body}</main></div>`}
+ return`<div class="shell"><aside class="side"><div class="brand"><div class="logo">K</div>KarmatePro</div>${NAV.map(n=>`<button class="nav${st.view===n[0]?' on':''}" data-a="nav" data-v="${n[0]}"><span>${n[2]}</span>${n[1]}${n[0]==='sup'?`<span class="bd" id="subd" ${supN()?'':'hidden'}>${nf(supN())}</span>`:''}${n[0]==='reqs'&&pend?`<span class="bd">${nf(pend)}</span>`:''}</button>`).join('')}<div class="sp"></div><small dir="ltr">${esc(ses.email)}</small><button class="nav" data-a="theme"><span>◐</span>تم تیره/روشن</button><button class="nav" data-a="out"><span>⏻</span>خروج</button></aside><main class="main">${st.err?`<div class="box" style="margin-bottom:14px;color:var(--bad)">${esc(st.err)}</div>`:''}${body}</main></div>`}
 function bars(arr){
  const mx=Math.max(1,...arr.map(a=>a.v)),w=300,h=100,bw=w/arr.length;
  return`<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2bf5"/><stop offset="1" stop-color="#2160ff"/></linearGradient></defs>${arr.map((a,i)=>{const bh=a.v/mx*h;return`<rect x="${i*bw+1.5}" y="${h-bh}" width="${bw-3}" height="${Math.max(bh,a.v?2:0.8)}" rx="2"><title>${esc(a.l)}: ${nf(a.v)}</title></rect>`}).join('')}</svg><div class="mut" style="display:flex;justify-content:space-between;font-size:12px"><span>${esc(arr[0].l)}</span><span>${esc(arr[arr.length-1].l)}</span></div>`}
@@ -215,13 +215,13 @@ function logsView(){
 function draw(){
  const app=$('#app');
  if(!ses){app.innerHTML=loginView();$('#lg').onclick=doLogin;$('#fp').onclick=doReset;$('#pw').onkeydown=e=>{if(e.key==='Enter')doLogin()};return}
- const v={dash:dashView,users:usersView,reqs:reqsView,ntf:ntfView,ann:annView,adm:admView,logs:logsView}[st.view]();
+ const v={dash:dashView,users:usersView,reqs:reqsView,sup:supView,ntf:ntfView,ann:annView,adm:admView,logs:logsView}[st.view]();
  app.innerHTML=v+drawer();
  const ns=$('#nt_to');if(ns)ns.onchange=()=>{$('#nt_u').style.display=ns.value==='one'?'':'none'};
  const q=$('#q');if(q){q.oninput=()=>{st.q=q.value;st.page=0;$('#ut').innerHTML=usersTable()};$('#flt').onchange=e=>{st.flt=e.target.value;st.page=0;$('#ut').innerHTML=usersTable()};$('#srt').onchange=e=>{st.sort=e.target.value;$('#ut').innerHTML=usersTable()}}}
 /* ---------- actions ---------- */
 const ACT={
- nav(v){st.view=v;st.page=0;draw()},theme(){st.theme=st.theme==='dark'?'light':'dark';document.documentElement.dataset.t=st.theme;try{localStorage.setItem('kpat',st.theme)}catch(e){}},
+ nav(v){st.view=v;st.page=0;draw();if(v==='sup')supLoad()},theme(){st.theme=st.theme==='dark'?'light':'dark';document.documentElement.dataset.t=st.theme;try{localStorage.setItem('kpat',st.theme)}catch(e){}},
  out(){ses=null;saveSes();st.err='';draw()},reload(){return reload()},
  open(v){st.sel=v;draw()},closedr(){st.sel=null;draw()},
  pg(v){st.page+=Number(v);$('#ut').innerHTML=usersTable()},
@@ -256,9 +256,24 @@ Object.assign(ACT,{
  async dmsg(uid){const u=getU(uid),ti=$('#dm_t').value.trim(),bo=$('#dm_b').value.trim();if(!ti){toast('عنوان را بنویسید.');return}
   await postNote('users/'+uid+'/inbox',{title:ti,body:bo,ts:Date.now(),by:ses.email});await log('اعلان شخصی: '+ti,u.email||uid);toast('ارسال شد');$('#dm_t').value='';$('#dm_b').value=''}
 });
+/* ---------- support chat ---------- */
+const SU={t:[],id:'',m:[],err:''};
+const supN=()=>SU.t.filter(x=>x.unread===1).length;
+const supT=()=>(SU.err?`<p class="err">${esc(SU.err)}</p>`:'')+(SU.t.map(x=>`<div class="row"><div class="g"><span class="em">${esc(x.email||x.id)}</span><div class="mut">${esc(x.last||'')}</div></div>${x.unread===1?'<span class="tag">جدید</span>':''}<button class="btn sm${SU.id===x.id?' p':''}" data-a="supopen" data-v="${esc(x.id)}">گفتگو</button></div>`).join('')||'<p class="mut">هنوز پیامی نیست.</p>');
+const supM=()=>SU.m.map(m=>`<div style="margin:8px 0;text-align:${m.from==='admin'?'left':'right'}"><div style="display:inline-block;max-width:80%;padding:8px 12px;border-radius:14px;border:1px solid #8884;white-space:pre-wrap;word-break:break-word;text-align:start">${esc(m.text)}<div class="mut" style="font-size:11px">${m.from==='admin'?'مدیریت':'کاربر'} - ${fdt(m.ts)}</div></div></div>`).join('');
+function supView(){return shell(`<div class="top"><h2>پشتیبانی</h2></div><div class="box" id="sut">${supT()}</div>${SU.id?`<div class="box" style="margin-top:14px"><div id="sum" style="max-height:45vh;overflow:auto">${supM()}</div><textarea class="in" id="sur" rows="3" maxlength="1000" placeholder="پاسخ مدیریت…"></textarea><button class="btn p" data-a="supsend">ارسال پاسخ</button></div>`:''}`)}
+async function supLoad(){try{SU.t=await list('support','&orderBy=ts%20desc',300);if(SU.id)SU.m=(await list('support/'+SU.id+'/msgs','&orderBy=ts%20desc',100)).reverse();
+ SU.err='';const b=$('#subd');if(b){b.textContent=nf(supN());b.hidden=!supN()}
+ const l=$('#sut'),m=$('#sum');if(l)l.innerHTML=supT();if(m&&m._h!==supM()){m._h=supM();m.innerHTML=m._h;m.scrollTop=m.scrollHeight}}catch(e){SU.err=errTxt(e);const l=$('#sut');if(l)l.innerHTML=supT()}}
+Object.assign(ACT,{
+ async supopen(v){SU.id=v;SU.m=[];draw();const x=SU.t.find(y=>y.id===v);if(x&&x.unread===1)await put('support/'+v,{unread:0});await supLoad()},
+ async supsend(){const el=$('#sur'),x=el.value.trim(),id=SU.id;if(!x)return;const ts=Date.now();el.value='';
+  try{await postNote('support/'+id+'/msgs',{from:'admin',text:x,ts:ts});await put('support/'+id,{last:x.slice(0,200),ts:ts,lastFrom:'admin',unread:0})}catch(e){el.value=x;throw e}await supLoad()}
+});
+setInterval(()=>{if(ses&&!document.hidden)supLoad()},8000);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!ACT[b.dataset.a])return;if(b.dataset.a==='closedr'&&e.target.closest('.dr')&&!e.target.closest('button'))return;
  try{await ACT[b.dataset.a](b.dataset.v,b.dataset)}catch(x){toast(errTxt(x))}});
-if(ses){tok().then(()=>reload()).catch(()=>{ses=null;saveSes();draw()})}else draw();
+if(ses){tok().then(()=>reload()).then(supLoad).catch(()=>{ses=null;saveSes();draw()})}else draw();
 </script>
 </body>
 </html>
